@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECO HOUSE 3D — интерактивный паспорт экологичного дома</title>
+  <meta name="description" content="Интерактивная модель эко-дома: нажмите на элемент конструкции, чтобы узнать его устройство, материалы и экологическую пользу.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16 16 6l12 10v12H4z' fill='%237DA84A'/%3E%3Cpath d='M12 28v-8h8v8' fill='%23F4F3EE'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>ECO HOUSE 3D</h1>
+        <p class="sub">Интерактивный паспорт экологичного дома</p>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#model" class="active">Модель</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#about">О проекте</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="model" class="model-section">
+      <p class="intro">Цифровой двойник физического макета в масштабе 1:50. Одноэтажный дом 16 × 9 м с семью экологическими решениями: утеплёнными стенами, энергоэффективными окнами, солнечными панелями, зелёной крышей, сбором дождевой воды, деревянным фасадом и ориентацией по солнцу.</p>
+
+      <div class="modes" role="tablist" aria-label="Режимы просмотра">
+        <button class="mode on" data-mode="ext" role="tab">1 · Внешний вид</button>
+        <button class="mode" data-mode="cut" role="tab">2 · Разрез дома</button>
+        <button class="mode" data-mode="wall" role="tab">3 · Конструкция стены</button>
+        <button class="mode" data-mode="eco" role="tab">4 · Эко-технологии</button>
+      </div>
+
+      <div class="workspace">
+        <div class="stage-wrap">
+          <div class="stage-bar">
+            <span id="mode-hint">Нажмите на элемент дома, чтобы изучить его</span>
+            <span class="bar-btns">
+              <button id="explode" class="small hidden">Собрать стену</button>
+              <button id="reset" class="small">↺ Полная модель</button>
+            </span>
+          </div>
+          <div id="stage" class="stage" aria-live="polite"></div>
+          <p class="tip">Подсказка: <b>нажмите на элемент дома, чтобы изучить его.</b> Красная обводка — выбранный элемент.</p>
+        </div>
+
+        <aside id="card" class="card" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="compare" class="block">
+      <h2>Сравнение с традиционным домом</h2>
+      <p class="lead">Чем каждое решение эко-дома отличается от привычного варианта. Условная оценка — авторская, по 5-балльной шкале (методика — в разделе «О проекте»).</p>
+      <div class="table-wrap"><table id="compare-table" class="tbl"></table></div>
+      <div class="score-box">
+        <div>
+          <h3>Условная оценка экологичности решений</h3>
+          <div id="score-bars"></div>
+        </div>
+        <div class="total">
+          <div class="total-num" id="total-score">—</div>
+          <div class="total-cap">средний балл всех решений дома из 5</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <h2>О проекте</h2>
+      <div class="about-grid">
+        <div>
+          <h3>Два продукта — один дом</h3>
+          <p>ECO HOUSE 3D повторяет физический макет: те же размеры (М 1:50, основание 40 × 30 см), планировка из 6 помещений, форма крыш, расположение окон и цвета — белый, дерево, графит, зелень. Номера 1–7 экологических элементов совпадают с флажками на макете.</p>
+          <h3>Что реально в макете, а что — имитация</h3>
+          <div class="table-wrap"><table id="real-table" class="tbl"></table></div>
+        </div>
+        <div>
+          <h3>Методика условной оценки</h3>
+          <p>Каждое решение оценено автором по четырём критериям от 1 до 5:</p>
+          <ul>
+            <li><b>Экономия ресурсов</b> — насколько снижает расход энергии или воды;</li>
+            <li><b>Меньше вреда природе</b> — материалы, выбросы, отходы;</li>
+            <li><b>Доступность</b> — цена и простота применения в обычном доме;</li>
+            <li><b>Комфорт</b> — влияние на удобство жизни.</li>
+          </ul>
+          <p class="muted">Оценка не является расчётом, а показывает сравнительное мнение автора на основе изученных источников.</p>
+          <h3>Технологии</h3>
+          <p>HTML, CSS, JavaScript и SVG без библиотек и фреймворков. Модель — изометрическая проекция, построенная по размерам чертежей макета. Работает без интернета и регистрации.</p>
+          <p class="muted">Индивидуальный проект «ЭКО-ДОМ: проектирование экологичного и энергоэффективного жилого дома», 10 класс.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">ECO HOUSE 3D · интерактивный паспорт экологичного дома · М 1:50 · <a href="lesson.html">Интерактивный урок для 6 класса →</a></footer>
+
+  <script src="data.js"></script>
+  <script src="model.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

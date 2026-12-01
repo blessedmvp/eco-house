@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как построить дом, который заботится о природе? — интерактивный урок</title>
+<style>
+:root{--g:#3B6D11;--gm:#7DA84A;--gl:#EAF3DE;--ink:#23261F;--mut:#66695F;--line:#E2E2DA;--bg:#F7F7F2;--red:#E24B4A;--amb:#FAC775;--blue:#185FA5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0}
+.meta{display:flex;gap:10px;align-items:center;font-size:16px}
+.pill{background:var(--gl);color:var(--g);padding:6px 14px;border-radius:999px;font-weight:600}
+.pill.t{background:#E6F1FB;color:var(--blue)}
+.steps{display:flex;gap:6px;padding:10px 24px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line)}
+.step{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mut)}
+.step.on{background:var(--g);color:#fff;border-color:var(--g)}
+.step.done{background:var(--gl);color:var(--g)}
+main{max-width:1100px;margin:0 auto;padding:24px}
+section{display:none;animation:fade .3s}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:34px;margin:0 0 6px}
+.lead{font-size:21px;color:var(--mut);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.big{font-size:56px;font-weight:700;color:var(--g);line-height:1}
+.nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.btn{border:none;background:var(--g);color:#fff;padding:12px 24px;border-radius:12px;font-size:18px}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.ans{display:grid;gap:10px;margin-top:12px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--gm)}
+.opt:disabled{color:var(--ink);opacity:1;cursor:default}
+.opt.right{border-color:var(--g);background:var(--gl)}
+.opt.wrong{border-color:var(--red);background:#FCEBEB}
+.fb{margin-top:12px;padding:12px 16px;border-radius:12px;display:none}
+.fb.ok{display:block;background:var(--gl);border-left:6px solid var(--g)}
+.fb.no{display:block;background:#FCEBEB;border-left:6px solid var(--red)}
+.flip{min-height:170px;cursor:pointer;position:relative}
+.flip .back{display:none}
+.flip.open .front{display:none}
+.flip.open .back{display:block}
+.flip .ico{font-size:40px}
+.flip h3{margin:6px 0 4px;font-size:21px}
+.flip p{margin:0;font-size:17px}
+.hint{font-size:15px;color:var(--mut)}
+.game{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+@media(max-width:820px){.game{grid-template-columns:1fr}h2{font-size:28px}}
+.choice h3{margin:0 0 4px;font-size:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two .opt{text-align:center}
+.progress{height:10px;background:#EEEDE6;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.progress span{display:block;height:100%;background:var(--gm);width:0;transition:width .4s}
+.res{text-align:center}
+.stars{font-size:54px;letter-spacing:6px}
+ul.take{font-size:20px}
+.qnum{color:var(--mut);font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏡 Как построить дом, который заботится о природе?</h1>
+  <div class="meta"><span class="pill t" id="timer">⏱ 0:00</span><span class="pill" id="score">⭐ 0 баллов</span></div>
+</header>
+<div class="steps" id="steps"></div>
+<main>
+
+<!-- 1. Вступление -->
+<section data-t="1" data-name="Вступление">
+  <h2>Загадка для начала</h2>
+  <p class="lead">Как вы думаете, сколько дней в году дома в Благовещенске нужно отапливать?</p>
+  <div class="ans" id="intro-ans"></div>
+  <div class="fb" id="intro-fb"></div>
+</section>
+
+<!-- 2. Что такое эко-дом -->
+<section data-t="2" data-name="Что такое эко-дом">
+  <h2>Что такое эко-дом?</h2>
+  <p class="lead">Это дом, который бережёт тепло, свет, воду и природу — и при этом в нём удобно жить.</p>
+  <div class="grid">
+    <div class="card"><div class="big">⚡</div><h3>Тратит мало энергии</h3><p>Тепло не убегает через стены, окна и крышу — значит, нужно меньше топлива.</p></div>
+    <div class="card"><div class="big">🌲</div><h3>Из природных материалов</h3><p>Дерево, эковата из макулатуры — их можно вырастить или переработать.</p></div>
+    <div class="card"><div class="big">💧</div><h3>Бережёт воду</h3><p>Дождевая вода собирается и идёт на полив, а не утекает зря.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><b>Интересный факт.</b> Первый «пассивный дом», которому почти не нужно отопление, построили в 1991 году в Германии. В нём до сих пор живут четыре семьи.</div>
+</section>
+
+<!-- 3. Технологии -->
+<section data-t="2" data-name="Технологии">
+  <h2>Знакомьтесь: эко-технологии</h2>
+  <p class="lead">Нажимайте на карточки — что за ними прячется?</p>
+  <div class="grid" id="tech"></div>
+</section>
+
+<!-- 4. Игра -->
+<section data-t="3" data-name="Игра">
+  <h2>Игра «Собери экологичный дом»</h2>
+  <p class="lead">Выберите для дома каждую деталь. За экологичный выбор — 2 балла.</p>
+  <div class="game">
+    <div class="card"><svg id="house" viewBox="0 0 320 240" width="100%"></svg></div>
+    <div>
+      <div class="qnum" id="g-num"></div>
+      <div class="progress"><span id="g-bar"></span></div>
+      <div class="card choice" id="g-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Викторина -->
+<section data-t="2" data-name="Викторина">
+  <h2>Викторина</h2>
+  <div class="qnum" id="q-num"></div>
+  <div class="progress"><span id="q-bar"></span></div>
+  <div class="card" id="q-card"></div>
+</section>
+
+<!-- 6. Итог -->
+<section data-t="2" data-name="Итог">
+  <div class="card res">
+    <h2>Итог урока</h2>
+    <div class="stars" id="stars"></div>
+    <div class="big" id="final"></div>
+    <p class="lead" id="verdict"></p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Что мы узнали</h3>
+    <ul class="take">
+      <li>Эко-дом бережёт тепло, воду и природу.</li>
+      <li>Главное — тёплые стены, хорошие окна и правильная сторона света.</li>
+      <li>Солнце может и греть дом, и давать электричество.</li>
+      <li>Даже дождевая вода может пригодиться!</li>
+    </ul>
+    <p><b>Вопрос на дом:</b> что в вашей квартире или доме уже помогает беречь тепло и воду?</p>
+    <button class="btn sec" id="restart">↺ Начать урок заново</button>
+  </div>
+</section>
+
+<div class="nav"><button class="btn sec" id="prev">← Назад</button><button class="btn" id="next">Дальше →</button></div>
+</main>
+
+<script>
+const sections=[...document.querySelectorAll("section")];
+let cur=0,score=0,t0=Date.now();
+const stepsEl=document.getElementById("steps");
+sections.forEach((s,i)=>{const b=document.createElement("span");b.className="step";b.textContent=`${i+1}. ${s.dataset.name} · ${s.dataset.t} мин`;stepsEl.appendChild(b)});
+function addScore(n){score+=n;document.getElementById("score").textContent=`⭐ ${score} ${plural(score)}`}
+function plural(n){const a=n%10,b=n%100;if(a===1&&b!==11)return"балл";if(a>=2&&a<=4&&(b<10||b>=20))return"балла";return"баллов"}
+function show(i){cur=i;sections.forEach((s,k)=>s.classList.toggle("on",k===i));[...stepsEl.children].forEach((b,k)=>{b.className="step"+(k===i?" on":k<i?" done":"")});
+  document.getElementById("prev").disabled=i===0;document.getElementById("next").style.visibility=i===sections.length-1?"hidden":"visible";
+  if(i===sections.length-1)finish();window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("next").onclick=()=>show(Math.min(cur+1,sections.length-1));
+document.getElementById("prev").onclick=()=>show(Math.max(cur-1,0));
+setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById("timer").textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},1000);
+
+// универсальный вопрос
+function ask(container,fbEl,opts,right,explain,pts,onDone){
+  container.innerHTML="";fbEl.className="fb";
+  opts.forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{
+    [...container.children].forEach((x,j)=>{x.disabled=true;if(j===right)x.classList.add("right")});
+    if(k===right){fbEl.className="fb ok";fbEl.innerHTML="✅ <b>Верно!</b> "+explain;addScore(pts)}
+    else{b.classList.add("wrong");fbEl.className="fb no";fbEl.innerHTML="❌ <b>Не совсем.</b> "+explain}
+    if(onDone)onDone(k===right)};container.appendChild(b)})}
+
+// 1. вступление
+ask(document.getElementById("intro-ans"),document.getElementById("intro-fb"),["Около 60 дней — 2 месяца","Около 120 дней — 4 месяца","Около 218 дней — больше полугода"],2,
+ "Отопительный период в Благовещенске — около 218 дней! Больше полугода дом нужно греть. Поэтому так важно, чтобы тепло не убегало. Сегодня узнаем, как построить такой дом.",1);
+
+// 3. технологии
+const TECH=[["🧱","Тёплые стены","Внутри стены — толстый слой утеплителя. Он держит тепло, как пуховик."],
+["🪟","Энергосберегающие окна","Три стекла вместо одного. Между ними воздух, и холод не проходит."],
+["☀️","Солнечные панели","Превращают солнечный свет в электричество для дома."],
+["🌱","Зелёная крыша","Растения на крыше: летом охлаждают дом, зимой утепляют."],
+["🛢️","Сбор дождевой воды","Вода с крыши стекает в бочку — ею поливают огород."],
+["🧭","Окна на юг","Большие окна смотрят на солнце — дом греется бесплатно."]];
+const techEl=document.getElementById("tech");
+TECH.forEach(([i,h,p])=>{const d=document.createElement("div");d.className="card flip";d.innerHTML=`<div class="front"><div class="ico">❓</div><h3>${h}</h3><p class="hint">нажмите, чтобы узнать</p></div><div class="back"><div class="ico">${i}</div><h3>${h}</h3><p>${p}</p></div>`;d.onclick=()=>d.classList.toggle("open");techEl.appendChild(d)});
+
+// 4. игра
+const GAME=[
+ {key:"wall",title:"Какие стены выбрать?",a:["🧱 Обычная тонкая стена","🧶 Стена с утеплителем"],eco:1,
+  why:["Тонкая стена быстро остывает — тепло уходит на улицу, и топлива нужно много.","Утеплитель держит тепло, как пуховик: в доме тепло, а топлива нужно меньше."]},
+ {key:"win",title:"Какие окна поставить?",a:["🪟 Окно с одним стеклом","🪟🪟🪟 Окно с тремя стёклами"],eco:1,
+  why:["Через одно стекло холод проходит легко — у окна дует и холодно.","Между тремя стёклами — слои воздуха. Они не пускают холод в дом."]},
+ {key:"roof",title:"Какую крышу сделать?",a:["⬛ Обычная тёмная крыша","🌱 Зелёная крыша"],eco:1,
+  why:["Тёмная крыша сильно нагревается летом, а дождь сразу утекает в канализацию.","Растения на крыше охлаждают дом летом, утепляют зимой и задерживают дождевую воду."]},
+ {key:"water",title:"Как поступить с дождевой водой?",a:["🛢️ Собирать в бочку для полива","🚿 Поливать огород водой из-под крана"],eco:0,
+  why:["Дождевая вода бесплатная — ею можно поливать сад и не тратить чистую водопроводную.","Чистую питьевую воду жалко лить на грядки — её нужно беречь."]},
+ {key:"sun",title:"Куда направить большие окна?",a:["☀️ На юг, к солнцу","🌑 На север"],eco:0,
+  why:["Солнце светит с юга — зимой оно бесплатно греет и освещает комнаты.","С севера солнца почти нет — окна будут только выпускать тепло."]},
+];
+let gi=0;const picks={};
+function drawHouse(){const w=picks.wall,wi=picks.win,r=picks.roof,wa=picks.water,s=picks.sun;
+ const wallCol=w===true?"#F4F3EE":w===false?"#D3D1C7":"#ECEBE5";
+ let svg=`<rect x="0" y="200" width="320" height="40" fill="#DCE8CF"/>`;
+ svg+=`<circle cx="${s===false?280:40}" cy="40" r="18" fill="#FAC775"/>`;
+ svg+=`<polygon points="60,110 160,50 260,110" fill="${r===true?"#7DA84A":r===false?"#444441":"#B4B2A9"}"/>`;
+ if(r===true)for(let k=0;k<6;k++)svg+=`<circle cx="${95+k*26}" cy="${98-(k<3?k:5-k)*14}" r="5" fill="#3B6D11"/>`;
+ svg+=`<rect x="70" y="110" width="180" height="90" fill="${wallCol}" stroke="#2C2C2A" stroke-width="1.5"/>`;
+ if(w===true)svg+=`<rect x="70" y="110" width="8" height="90" fill="#FAC775"/><rect x="242" y="110" width="8" height="90" fill="#FAC775"/>`;
+ const lines=wi===true?3:1;[[90,130],[190,130]].forEach(([x,y])=>{svg+=`<rect x="${x}" y="${y}" width="40" height="34" fill="#A9CBE8" stroke="#2C2C2A"/>`;for(let k=0;k<lines;k++)svg+=`<line x1="${x+8+k*10}" y1="${y}" x2="${x+8+k*10}" y2="${y+34}" stroke="#fff" stroke-width="2"/>`});
+ svg+=`<rect x="146" y="150" width="28" height="50" fill="#633806"/>`;
+ if(wa===true)svg+=`<line x1="255" y1="112" x2="268" y2="170" stroke="#378ADD" stroke-width="4"/><rect x="258" y="170" width="24" height="30" rx="4" fill="#85B7EB" stroke="#185FA5"/>`;
+ if(wa===false)svg+=`<text x="262" y="195" font-size="22">🚿</text>`;
+ document.getElementById("house").innerHTML=svg}
+function gameStep(){const card=document.getElementById("g-card");document.getElementById("g-bar").style.width=(gi/GAME.length*100)+"%";
+ if(gi>=GAME.length){const ok=Object.values(picks).filter(Boolean).length;
+  card.innerHTML=`<h3>Дом собран! 🎉</h3><p>Экологичных решений: <b>${ok} из ${GAME.length}</b>.</p><p>${ok===GAME.length?"Отлично — это настоящий эко-дом!":ok>=3?"Хороший дом! Но кое-что можно улучшить.":"Дом получился «прожорливым». Попробуйте ещё раз!"}</p><button class="btn sec" id="g-again">↺ Собрать заново</button>`;
+  document.getElementById("g-num").textContent="Готово";
+  document.getElementById("g-again").onclick=()=>{gi=0;for(const k in picks)delete picks[k];drawHouse();gameStep()};return}
+ const g=GAME[gi];document.getElementById("g-num").textContent=`Шаг ${gi+1} из ${GAME.length}`;
+ card.innerHTML=`<h3>${g.title}</h3><div class="two"></div><div class="fb"></div><div style="text-align:right;margin-top:10px"><button class="btn" style="display:none">Следующая деталь →</button></div>`;
+ const two=card.querySelector(".two"),fb=card.querySelector(".fb"),nb=card.querySelector(".btn");
+ g.a.forEach((txt,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=txt;b.onclick=()=>{
+  const good=k===g.eco;picks[g.key]=good;drawHouse();[...two.children].forEach((x,j)=>{x.disabled=true;if(j===g.eco)x.classList.add("right")});
+  if(good){fb.className="fb ok";fb.innerHTML="✅ <b>Экологичный выбор! +2 балла.</b> "+g.why[k];addScore(2)}else{b.classList.add("wrong");fb.className="fb no";fb.innerHTML="🤔 <b>Не самый экологичный выбор.</b> "+g.why[k]}
+  nb.style.display="inline-block"};two.appendChild(b)});
+ nb.onclick=()=>{gi++;gameStep()}}
+drawHouse();gameStep();
+
+// 5. викторина
+const QUIZ=[
+ ["Что помогает стене держать тепло?",["Краска","Утеплитель","Обои"],1,"Утеплитель — главный «пуховик» дома."],
+ ["Сколько стёкол в энергосберегающем окне?",["Одно","Три","Ни одного"],1,"Три стекла и воздух между ними не пускают холод."],
+ ["Что делают солнечные панели?",["Превращают свет в электричество","Греют воду в бассейне","Отпугивают птиц"],0,"Панели вырабатывают электричество из солнечного света."],
+ ["Куда лучше направить большие окна дома?",["На север","На юг","В сторону соседей"],1,"С юга солнце светит дольше всего — дом греется бесплатно."],
+ ["Для чего можно использовать дождевую воду?",["Для питья","Для полива огорода","Её нельзя использовать"],1,"Для полива и уборки дождевая вода подходит отлично, а пить её без очистки нельзя."],
+ ["Какой материал можно вырастить снова?",["Пластик","Дерево","Бетон"],1,"Дерево — возобновляемый материал: на месте леса вырастет новый."],
+];
+let qi=0;
+function quizStep(){const card=document.getElementById("q-card");document.getElementById("q-bar").style.width=(qi/QUIZ.length*100)+"%";
+ if(qi>=QUIZ.length){card.innerHTML="<h3>Викторина пройдена! Нажмите «Дальше», чтобы узнать итог.</h3>";document.getElementById("q-num").textContent="Готово";return}
+ const [q,o,r,e]=QUIZ[qi];document.getElementById("q-num").textContent=`Вопрос ${qi+1} из ${QUIZ.length} · 1 балл`;
+ card.innerHTML=`<h3 style="margin-top:0;font-size:24px">${q}</h3><div class="ans"></div><div class="fb"></div><div style="text-align:right;margin-top:10px"><button class="btn" style="display:none">Следующий вопрос →</button></div>`;
+ const nb=card.querySelector(".btn");ask(card.querySelector(".ans"),card.querySelector(".fb"),o,r,e,1,()=>{nb.style.display="inline-block"});
+ nb.onclick=()=>{qi++;quizStep()}}
+quizStep();
+
+// 6. итог
+const MAX=1+GAME.length*2+QUIZ.length;
+function finish(){document.getElementById("final").textContent=`${score} из ${MAX}`;const p=score/MAX;
+ document.getElementById("stars").textContent=p>=.8?"⭐⭐⭐":p>=.5?"⭐⭐☆":"⭐☆☆";
+ document.getElementById("verdict").textContent=p>=.8?"Вы — настоящие эко-архитекторы! 🏆":p>=.5?"Хороший результат! Вы знаете главное об эко-доме.":"Начало положено! Теперь вы знаете, как сделать дом экологичным."}
+document.getElementById("restart").onclick=()=>{score=0;addScore(0);gi=0;qi=0;for(const k in picks)delete picks[k];drawHouse();gameStep();quizStep();
+ ask(document.getElementById("intro-ans"),document.getElementById("intro-fb"),["Около 60 дней — 2 месяца","Около 120 дней — 4 месяца","Около 218 дней — больше полугода"],2,"Отопительный период в Благовещенске — около 218 дней! Больше полугода дом нужно греть.",1);
+ document.querySelectorAll(".flip").forEach(f=>f.classList.remove("open"));t0=Date.now();show(0)};
+show(0);
+</script>
+</body>
+</html>
